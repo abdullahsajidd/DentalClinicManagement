@@ -1,11 +1,27 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import AppLayout from "./components/layout/AppLayout.jsx";
+import ProtectedRoute from "./components/layout/ProtectedRoute.jsx";
+import { ToastProvider } from "./components/ui/ToastContext.jsx";
+import AppointmentsPage from "./pages/AppointmentsPage.jsx";
+import DashboardPage from "./pages/DashboardPage.jsx";
+import DoctorsPage from "./pages/DoctorsPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
 
-// Phase 1 placeholder. Phase 4 adds the clinic layout and real page routes.
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<h1>BrightSmile Dental Clinic</h1>} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <ToastProvider>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/doctors" element={<DoctorsPage />} />
+            <Route path="/appointments" element={<AppointmentsPage />} />
+          </Route>
+        </Route>
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      </Routes>
+    </ToastProvider>
   );
 }

@@ -28,13 +28,13 @@ Work through one phase at a time on the `develop` branch. Verify each phase work
 - [x] Commit Phase 3
 
 ## Phase 4 — Frontend Design System, Service Layer & Reusable Components
-- [ ] Add `frontend/src/styles/tokens.css` and `frontend/src/styles/global.css` (clinical palette, `Plus Jakarta Sans`, `tabular-nums`, concentric radii, focus states, reduced motion, responsive layout)
-- [ ] Implement `frontend/src/services/api.js` (single fetch seam for all `/api/*` endpoints with structured error parsing)
-- [ ] Build layout components: `AppLayout`, `Sidebar`, `PageHeader`, `ProtectedRoute`, and `LoginPage`
-- [ ] Build reusable UI primitives: `Button`, `Card`, `StatCard`, `Badge`, `Modal` (native `<dialog>`), `ConfirmDialog`, `Table`, `FormField`, `StateDisplay` (loading/empty/error), and `Toast`
-- [ ] Wire `frontend/src/App.jsx` routing (`/`, `/login`, `/dashboard`, `/doctors`, `/appointments`)
-- [ ] Verify `npm run dev` starts with zero console warnings or errors
-- [ ] Commit Phase 4
+- [x] Add `frontend/src/styles/tokens.css` and `frontend/src/styles/global.css` (clinical palette, `Plus Jakarta Sans`, `tabular-nums`, concentric radii, focus states, reduced motion, responsive layout)
+- [x] Implement `frontend/src/services/api.js` (single fetch seam for all `/api/*` endpoints with structured error parsing)
+- [x] Build layout components: `AppLayout`, `Sidebar`, `PageHeader`, `ProtectedRoute`, and `LoginPage`
+- [x] Build reusable UI primitives: `Button`, `Card`, `StatCard`, `Badge`, `Modal` (native `<dialog>`), `ConfirmDialog`, `Table`, `FormField`, `StateDisplay` (loading/empty/error), and `Toast`
+- [x] Wire `frontend/src/App.jsx` routing (`/`, `/login`, `/dashboard`, `/doctors`, `/appointments`)
+- [x] Verify `npm run dev` starts with zero console warnings or errors
+- [x] Commit Phase 4
 
 ## Phase 5 — Dashboard Page (`/dashboard`)
 - [ ] Build `DashboardPage.jsx` calling `getDashboard()`
