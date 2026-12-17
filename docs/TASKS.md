@@ -37,18 +37,18 @@ Work through one phase at a time on the `develop` branch. Verify each phase work
 - [x] Commit Phase 4
 
 ## Phase 5 — Dashboard Page (`/dashboard`)
-- [ ] Build `DashboardPage.jsx` calling `getDashboard()`
-- [ ] Render 4 `StatCard` metrics: Total Doctors, Upcoming Appointments, Today's Appointments, Pending Appointments
-- [ ] Render Recent / Upcoming Appointments table/list with status badges and navigation links to `/doctors` and `/appointments`
-- [ ] Verify loading, empty, success, and error (Retry) states
-- [ ] Commit Phase 5
+- [x] Build `DashboardPage.jsx` calling `getDashboard()`
+- [x] Render 4 `StatCard` metrics: Total Doctors, Upcoming Appointments, Today's Appointments, Pending Appointments
+- [x] Render Recent / Upcoming Appointments table/list with status badges and navigation links to `/doctors` and `/appointments`
+- [x] Verify loading, empty, success, and error (Retry) states
+- [x] Commit Phase 5
 
 ## Phase 6 — Doctors Page (`/doctors`)
-- [ ] Build `DoctorForm.jsx` (reusable for Add and Edit Doctor with client validation + inline backend errors)
-- [ ] Build `DoctorDetailModal.jsx` (shows doctor profile + assigned appointments fetched via `getDoctorById`)
-- [ ] Build `DoctorsPage.jsx` with live search, active/inactive filter, Add/Edit modal, Detail modal, Delete confirmation (`ConfirmDialog`), toast feedback, and automatic list refresh after mutations
-- [ ] Verify loading, empty, success, duplicate-email error, and delete-blocked (`409`) handling
-- [ ] Commit Phase 6
+- [x] Build `DoctorForm.jsx` (reusable for Add and Edit Doctor with client validation + inline backend errors)
+- [x] Build `DoctorDetailModal.jsx` (shows doctor profile + assigned appointments fetched via `getDoctorById`)
+- [x] Build `DoctorsPage.jsx` with live search, active/inactive filter, Add/Edit modal, Detail modal, Delete confirmation (`ConfirmDialog`), toast feedback, and automatic list refresh after mutations
+- [x] Verify loading, empty, success, duplicate-email error, and delete-blocked (`409`) handling
+- [x] Commit Phase 6
 
 ## Phase 7 — Appointments Page (`/appointments`)
 - [ ] Build `AppointmentForm.jsx` (reusable for Add and Edit Appointment with doctor selector, date, start time, duration, reason, status, client validation, and inline overlap error display)
