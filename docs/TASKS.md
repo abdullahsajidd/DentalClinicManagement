@@ -66,16 +66,16 @@ Work through one phase at a time on the `develop` branch. Verify each phase work
 
 ## Phase 9 — Render Deployment
 - [x] Add `render.yaml` Blueprint (Web Service + Free PostgreSQL database) and push to `develop`
-- [ ] Deploy on Render from the `develop` branch
-- [ ] Verify live public URL loads `/dashboard`, `/doctors`, `/appointments` (including direct hard refresh)
-- [ ] Verify live `GET /api/health` returns `200 OK` with `"database": "postgresql"`
-- [ ] Verify create/edit/delete persists in Render PostgreSQL across page reloads
-- [ ] Commit any deployment config tweaks
+- [x] Deploy on Render from the `develop` branch
+- [x] Verify live public URL loads `/dashboard`, `/doctors`, `/appointments` (including direct hard refresh)
+- [x] Verify live `GET /api/health` returns `200 OK` with `"database": "postgresql"`
+- [x] Verify create/edit/delete persists in Render PostgreSQL across page reloads
+- [x] Commit any deployment config tweaks
 
 ## Phase 10 — Final README, PDF Document & Loom Submission
-- [ ] Finalize `README.md` with live Render URL, verified setup commands, and real endpoint examples
+- [x] Finalize `README.md` with live Render URL, verified setup commands, and real endpoint examples
 - [ ] Record Loom walkthrough (live Render app, navigation, Doctor & Appointment CRUD, validation/overlap/empty/error states, and code explanation)
-- [ ] Capture clean screenshots of Dashboard, Doctors, Doctor Detail, Appointments, overlap validation, and `/api/health`
-- [ ] Generate Project PDF containing architecture summary, setup steps, API routes, DB model, screenshots, testing notes, known limitations, and clickable Loom link
+- [x] Capture clean screenshots of Dashboard, Doctors, Doctor Detail, Appointments, overlap validation, and `/api/health`
+- [x] Generate Project PDF containing architecture summary, setup steps, API routes, DB model, screenshots, testing notes, and known limitations
 - [ ] Upload PDF to public Google Drive (Anyone with the link → Viewer) and submit everything at `https://forms.gle/63eoEWyT5MR32M6x5`
-- [ ] Final commit on `develop`
+- [x] Final commit on `develop`

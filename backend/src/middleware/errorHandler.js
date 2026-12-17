@@ -53,10 +53,15 @@ export function errorHandler(error, request, response, next) {
     });
   }
 
-  if (error?.code === "23503") {
+  if (error?.code === "23503" || error?.code === "23001") {
     const constraintName = String(error.constraint || "").toLowerCase();
+    const requestPath = String(request.originalUrl || request.url || "");
+    const blocksDoctorDelete =
+      constraintName.includes("doctor_id") ||
+      constraintName.includes("doctors") ||
+      requestPath.includes("/doctors");
 
-    if (request.method === "DELETE" && constraintName.includes("doctor_id")) {
+    if (request.method === "DELETE" && blocksDoctorDelete) {
       return response.status(409).json({
         error: {
           code: "DOCTOR_HAS_APPOINTMENTS",

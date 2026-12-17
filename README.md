@@ -2,13 +2,11 @@
 
 A full-stack Dental Clinic Management System built with **React + Vite**, **Node.js + Express**, and **PostgreSQL**, deployed on **Render**. Clinic staff can monitor daily metrics on the dashboard and manage doctors and patient appointments with full CRUD operations, validation, and appointment time-slot overlap prevention.
 
-> **Status:** Planning documentation complete on the `develop` branch. Implementation begins in Phase 1 (see `docs/TASKS.md`).
-
 ## Links
 
-- **Live Deployment (Render):** _TBD — added in Phase 9_
-- **Health Check:** `https://<your-render-service>.onrender.com/api/health`
-- **Loom Walkthrough:** _TBD — added in Phase 10_
+- **Live Deployment (Render):** https://brightsmile-dental-clinic-ly9r.onrender.com
+- **Health Check:** https://brightsmile-dental-clinic-ly9r.onrender.com/api/health
+- **Loom Walkthrough:** _Added after the walkthrough is recorded_
 
 ## Planning & Technical Documentation
 

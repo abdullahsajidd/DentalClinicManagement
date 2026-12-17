@@ -187,7 +187,8 @@ export async function deleteDoctor(id) {
 
     return result.rows[0];
   } catch (error) {
-    if (error.code === "23503") {
+    // PostgreSQL 18 reports ON DELETE RESTRICT as 23001. Older servers use 23503.
+    if (error.code === "23503" || error.code === "23001") {
       throw new AppError(
         409,
         "DOCTOR_HAS_APPOINTMENTS",

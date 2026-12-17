@@ -15,8 +15,5 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Local-only handoff & pre-release checklists
-finish.md
-
 # OS files
 .DS_Store
