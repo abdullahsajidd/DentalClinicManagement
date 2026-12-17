@@ -60,6 +60,13 @@ This log records every major technical decision, why it was chosen, what alterna
 - **Alternatives Considered:** Calling `fetch()` inside each page component or adding Axios.
 - **Tradeoff:** None — native `fetch()` with one wrapper removes an extra dependency while keeping components clean.
 
+## Decision 9 — Use Port 5001 for Local Backend Development
+- **Date:** 2026-12-17
+- **Decision:** Default the local Express server port to `5001`, point the Vite `/api` proxy to `http://localhost:5001`, and let production still use the `PORT` value that Render injects.
+- **Why:** On macOS, AirPlay Receiver (Control Center) listens on port `5000` by default. That blocks Express from binding and makes proxied requests return HTTP 403. Port `5001` avoids the conflict without extra setup for reviewers.
+- **Alternatives Considered:** Disabling AirPlay Receiver on the developer machine, or keeping `5000` and documenting a manual port change for every local run.
+- **Tradeoff:** Local development uses a different port than the original plan. `.env.example`, the Vite proxy, `README.md`, and `docs/API.md` must stay in sync at `5001`.
+
 ---
 
 <!-- Append new decisions below using the same heading format -->

@@ -38,7 +38,7 @@ cp .env.example .env
 | Variable | Required | Example / Default | Purpose |
 | --- | --- | --- | --- |
 | `NODE_ENV` | No | `development` | Runtime mode (`development` or `production`) |
-| `PORT` | No | `5000` | Express server port (`Render` sets this automatically) |
+| `PORT` | No | `5001` | Express server port (`Render` sets this automatically) |
 | `DATABASE_URL` | Yes | `postgresql://postgres:postgres@localhost:5432/dental_clinic` | PostgreSQL connection string |
 | `CLIENT_ORIGIN` | Dev only | `http://localhost:5173` | Allowed CORS origin during local Vite development |
 | `VITE_API_BASE_URL` | No | *(empty — uses `/api`)* | Optional API base override if frontend and backend are hosted on separate origins |
@@ -70,7 +70,7 @@ npm run dev
 ```
 
 - Frontend (Vite): `http://localhost:5173` (routes: `/dashboard`, `/doctors`, `/appointments`)
-- Backend API: `http://localhost:5000/api`
+- Backend API: `http://localhost:5001/api`
 
 ## Database Setup (PostgreSQL)
 
@@ -85,16 +85,16 @@ Full contract and error examples are in [docs/API.md](./docs/API.md).
 
 ```bash
 # Health check
-curl http://localhost:5000/api/health
+curl http://localhost:5001/api/health
 
 # Dashboard summary
-curl http://localhost:5000/api/dashboard
+curl http://localhost:5001/api/dashboard
 
 # List doctors (with optional search & active filter)
-curl "http://localhost:5000/api/doctors?search=ortho&active=true"
+curl "http://localhost:5001/api/doctors?search=ortho&active=true"
 
 # Create a doctor
-curl -X POST http://localhost:5000/api/doctors \
+curl -X POST http://localhost:5001/api/doctors \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Dr. Bilal Mahmood",
@@ -106,10 +106,10 @@ curl -X POST http://localhost:5000/api/doctors \
   }'
 
 # List appointments (filter by status, doctor_id, date, or search)
-curl "http://localhost:5000/api/appointments?status=pending"
+curl "http://localhost:5001/api/appointments?status=pending"
 
 # Create an appointment (blocks invalid/inactive doctors and overlapping times)
-curl -X POST http://localhost:5000/api/appointments \
+curl -X POST http://localhost:5001/api/appointments \
   -H "Content-Type: application/json" \
   -d '{
     "patient_name": "Zara Malik",
@@ -123,7 +123,7 @@ curl -X POST http://localhost:5000/api/appointments \
   }'
 
 # Update appointment status
-curl -X PATCH http://localhost:5000/api/appointments/1/status \
+curl -X PATCH http://localhost:5001/api/appointments/1/status \
   -H "Content-Type: application/json" \
   -d '{ "status": "confirmed" }'
 ```

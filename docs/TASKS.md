@@ -6,17 +6,17 @@ Work through one phase at a time on the `develop` branch. Verify each phase work
 - [x] Add root `.gitignore` (ignore `.env`, `node_modules/`, `frontend/dist/`, `.DS_Store`)
 - [x] Create root `package.json` with convenience scripts (`dev`, `build`, `start`) so `npm run dev` runs cleanly
 - [x] Scaffold `backend/package.json` (`express`, `pg`, `cors`, `dotenv`) and `frontend/` (React + Vite + `react-router-dom`)
-- [x] Configure Vite dev proxy (`/api` → `http://localhost:5000`) in `frontend/vite.config.js`
+- [x] Configure Vite dev proxy (`/api` → `http://localhost:5001`) in `frontend/vite.config.js`
 - [x] Create public GitHub repository and push `develop` branch
 - [x] Commit Phase 1
 
 ## Phase 2 — Database Schema & Seed Data
-- [ ] Implement `backend/src/config/env.js` and `backend/src/db/pool.js`
-- [ ] Write `backend/src/db/schema.sql` (`doctors` and `appointments` tables, constraints, foreign key, indexes)
-- [ ] Write `backend/src/db/seed.sql` (6 realistic dental doctors including 1 with zero appointments for delete testing + 1 inactive doctor, and 10 appointments spanning today, upcoming, pending, confirmed, completed, and cancelled)
-- [ ] Write `backend/src/db/init.js` to run schema + idempotent seed on startup and standalone via `npm run db:seed`
-- [ ] Verify tables and seed rows load cleanly without duplicating on restart
-- [ ] Commit Phase 2
+- [x] Implement `backend/src/config/env.js` and `backend/src/db/pool.js`
+- [x] Write `backend/src/db/schema.sql` (`doctors` and `appointments` tables, constraints, foreign key, indexes)
+- [x] Write `backend/src/db/seed.sql` (6 realistic dental doctors including 1 with zero appointments for delete testing + 1 inactive doctor, and 10 appointments spanning today, upcoming, pending, confirmed, completed, and cancelled)
+- [x] Write `backend/src/db/init.js` to run schema + idempotent seed on startup and standalone via `npm run db:seed`
+- [x] Verify tables and seed rows load cleanly without duplicating on restart
+- [x] Commit Phase 2
 
 ## Phase 3 — Backend Core, Validators & REST Routes
 - [ ] Implement `middleware/appError.js`, `middleware/notFound.js`, and `middleware/errorHandler.js`

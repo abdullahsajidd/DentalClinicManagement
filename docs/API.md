@@ -1,7 +1,7 @@
 # API.md — REST API Contract
 
 Base path: `/api`
-- Local development backend: `http://localhost:5000/api` (proxied automatically by Vite from `http://localhost:5173/api`)
+- Local development backend: `http://localhost:5001/api` (proxied automatically by Vite from `http://localhost:5173/api`)
 - Production (Render): `https://<your-render-service>.onrender.com/api`
 
 All request and response bodies use `Content-Type: application/json`.

@@ -1,8 +1,8 @@
-import "dotenv/config";
 import express from "express";
+import { env } from "./config/env.js";
 
 const app = express();
-const port = process.env.PORT || 5000;
+const port = env.port;
 
 app.use(express.json());
 
