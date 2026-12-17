@@ -299,12 +299,13 @@ export default function DoctorsPage() {
         onClose={handleCloseForm}
         size="lg"
       >
-        <DoctorForm
-          key={editingDoctor ? `edit-${editingDoctor.id}` : "new"}
-          doctor={editingDoctor}
-          onSubmit={handleSaveDoctor}
-          onCancel={handleCloseForm}
-        />
+        {isFormOpen && (
+          <DoctorForm
+            doctor={editingDoctor}
+            onSubmit={handleSaveDoctor}
+            onCancel={handleCloseForm}
+          />
+        )}
       </Modal>
 
       <DoctorDetailModal

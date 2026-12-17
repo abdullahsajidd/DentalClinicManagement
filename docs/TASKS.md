@@ -51,10 +51,10 @@ Work through one phase at a time on the `develop` branch. Verify each phase work
 - [x] Commit Phase 6
 
 ## Phase 7 — Appointments Page (`/appointments`)
-- [ ] Build `AppointmentForm.jsx` (reusable for Add and Edit Appointment with doctor selector, date, start time, duration, reason, status, client validation, and inline overlap error display)
-- [ ] Build `AppointmentsPage.jsx` with filters (status, doctor, date, search), Add/Edit modal, inline status selector (`PATCH /api/appointments/:id/status`), Delete confirmation (`ConfirmDialog`), toast feedback, and automatic list refresh
-- [ ] Verify loading, empty, success, overlap conflict (`409`), and error states
-- [ ] Commit Phase 7
+- [x] Build `AppointmentForm.jsx` (reusable for Add and Edit Appointment with doctor selector, date, start time, duration, reason, status, client validation, and inline overlap error display)
+- [x] Build `AppointmentsPage.jsx` with filters (status, doctor, date, search), Add/Edit modal, inline status selector (`PATCH /api/appointments/:id/status`), Delete confirmation (`ConfirmDialog`), toast feedback, and automatic list refresh
+- [x] Verify loading, empty, success, overlap conflict (`409`), and error states
+- [x] Commit Phase 7
 
 ## Phase 8 — Validation Pass & Manual QA
 - [ ] Execute every test case in `docs/TESTING.md` against the running app and fill in Pass/Fail results
