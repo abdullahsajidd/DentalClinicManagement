@@ -3,6 +3,9 @@ import { dbSsl, requireDatabaseUrl } from "../config/env.js";
 
 const { Pool } = pg;
 
+// Keep PostgreSQL DATE values as exact YYYY-MM-DD strings without timezone shifts.
+pg.types.setTypeParser(1082, (value) => value);
+
 const pool = new Pool({
   connectionString: requireDatabaseUrl(),
   ssl: dbSsl,

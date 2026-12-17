@@ -19,13 +19,13 @@ Work through one phase at a time on the `develop` branch. Verify each phase work
 - [x] Commit Phase 2
 
 ## Phase 3 — Backend Core, Validators & REST Routes
-- [ ] Implement `middleware/appError.js`, `middleware/notFound.js`, and `middleware/errorHandler.js`
-- [ ] Implement `routes/healthRoutes.js` (`GET /api/health`) and `routes/dashboardRoutes.js` (`GET /api/dashboard`)
-- [ ] Implement `validators/doctorValidator.js`, `services/doctorService.js`, and `routes/doctorRoutes.js` (full CRUD + search + active filter + appointments in `GET /api/doctors/:id`)
-- [ ] Implement `validators/appointmentValidator.js`, `services/appointmentService.js`, and `routes/appointmentRoutes.js` (full CRUD + filters + active doctor check + overlap prevention + `PATCH /:id/status`)
-- [ ] Wire `backend/src/server.js` (JSON middleware, routes, production static serving + SPA fallback, error handler)
-- [ ] Test every endpoint with `curl` (happy paths, `400`, `404`, `409` overlap, `409` doctor-has-appointments)
-- [ ] Commit Phase 3
+- [x] Implement `middleware/appError.js`, `middleware/notFound.js`, and `middleware/errorHandler.js`
+- [x] Implement `routes/healthRoutes.js` (`GET /api/health`) and `routes/dashboardRoutes.js` (`GET /api/dashboard`)
+- [x] Implement `validators/doctorValidator.js`, `services/doctorService.js`, and `routes/doctorRoutes.js` (full CRUD + search + active filter + appointments in `GET /api/doctors/:id`)
+- [x] Implement `validators/appointmentValidator.js`, `services/appointmentService.js`, and `routes/appointmentRoutes.js` (full CRUD + filters + active doctor check + overlap prevention + `PATCH /:id/status`)
+- [x] Wire `backend/src/server.js` (JSON middleware, routes, production static serving + SPA fallback, error handler)
+- [x] Test every endpoint with `curl` (happy paths, `400`, `404`, `409` overlap, `409` doctor-has-appointments)
+- [x] Commit Phase 3
 
 ## Phase 4 — Frontend Design System, Service Layer & Reusable Components
 - [ ] Add `frontend/src/styles/tokens.css` and `frontend/src/styles/global.css` (clinical palette, `Plus Jakarta Sans`, `tabular-nums`, concentric radii, focus states, reduced motion, responsive layout)
