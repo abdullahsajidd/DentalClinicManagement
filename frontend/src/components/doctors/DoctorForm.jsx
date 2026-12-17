@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "../ui/Button.jsx";
 import FormField from "../ui/FormField.jsx";
 import { ApiError } from "../../services/api.js";
@@ -67,6 +67,13 @@ export default function DoctorForm({ doctor = null, onSubmit, onCancel }) {
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const alertRef = useRef(null);
+
+  useEffect(() => {
+    if (formError) {
+      alertRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }, [formError]);
 
   const handleChange = (event) => {
     const { name, value, type, checked } = event.target;
@@ -130,7 +137,7 @@ export default function DoctorForm({ doctor = null, onSubmit, onCancel }) {
   return (
     <form className="form-stack" onSubmit={handleSubmit} noValidate>
       {formError && (
-        <div className="form-alert" role="alert">
+        <div ref={alertRef} className="form-alert" role="alert">
           {formError}
         </div>
       )}

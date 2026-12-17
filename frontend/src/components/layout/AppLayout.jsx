@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+import BrandLogo from "../ui/BrandLogo.jsx";
 import Sidebar from "./Sidebar.jsx";
 
 export default function AppLayout() {
@@ -43,25 +44,15 @@ export default function AppLayout() {
             </svg>
           </button>
           <span className="mobile-brand">
-            <span className="brand-mark" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M12 6v12M6 12h12" />
-              </svg>
-            </span>
+            <BrandLogo size={30} />
             BrightSmile
           </span>
         </header>
 
         <main className="app-content">
-          <Outlet />
+          <div className="page-view" key={location.pathname}>
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

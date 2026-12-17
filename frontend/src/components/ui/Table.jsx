@@ -6,6 +6,12 @@ function getColumnKey(column, index) {
   return typeof column === "string" ? column : column.key ?? index;
 }
 
+function getColumnAlign(column) {
+  return typeof column === "object" && column.align === "right"
+    ? "right"
+    : undefined;
+}
+
 export default function Table({
   columns = [],
   rows = [],
@@ -28,11 +34,18 @@ export default function Table({
       <table className="data-table">
         <thead>
           <tr>
-            {columns.map((column, index) => (
-              <th key={getColumnKey(column, index)} scope="col">
-                {getColumnHeader(column)}
-              </th>
-            ))}
+            {columns.map((column, index) => {
+              const align = getColumnAlign(column);
+              return (
+                <th
+                  key={getColumnKey(column, index)}
+                  scope="col"
+                  className={align === "right" ? "cell--right" : undefined}
+                >
+                  {getColumnHeader(column)}
+                </th>
+              );
+            })}
           </tr>
         </thead>
         <tbody>
@@ -48,9 +61,17 @@ export default function Table({
           ) : (
             rows.map((row) => (
               <tr key={row[keyField]}>
-                {renderCells(row).map((cell, cellIndex) => (
-                  <td key={cellIndex}>{cell}</td>
-                ))}
+                {renderCells(row).map((cell, cellIndex) => {
+                  const align = getColumnAlign(columns[cellIndex]);
+                  return (
+                    <td
+                      key={cellIndex}
+                      className={align === "right" ? "cell--right" : undefined}
+                    >
+                      {cell}
+                    </td>
+                  );
+                })}
               </tr>
             ))
           )}

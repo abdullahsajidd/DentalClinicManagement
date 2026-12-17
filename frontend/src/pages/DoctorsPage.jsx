@@ -244,7 +244,7 @@ export default function DoctorsPage() {
               "Phone",
               "Availability",
               "Status",
-              "Actions",
+              { label: "Actions", align: "right" },
             ]}
             rows={doctors}
             keyField="id"

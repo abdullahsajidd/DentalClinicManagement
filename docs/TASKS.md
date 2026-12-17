@@ -57,14 +57,15 @@ Work through one phase at a time on the `develop` branch. Verify each phase work
 - [x] Commit Phase 7
 
 ## Phase 8 — Validation Pass & Manual QA
-- [ ] Execute every test case in `docs/TESTING.md` against the running app and fill in Pass/Fail results
-- [ ] Check responsive layouts at desktop (`1280px`) and mobile (`390px`) viewports
-- [ ] Check keyboard accessibility (Tab focus rings, Escape to close dialogs)
-- [ ] Fix any bugs found and update `docs/TESTING.md`
-- [ ] Commit Phase 8
+- [x] Execute every test case in `docs/TESTING.md` against the running app and fill in Pass/Fail results
+- [x] Check responsive layouts at desktop (`1280px`) and mobile (`390px`) viewports
+- [x] Check keyboard accessibility (Tab focus rings, Escape to close dialogs)
+- [x] Fix any bugs found and update `docs/TESTING.md`
+- [x] Apply Clinical Medical Blue visual redesign (tokens, dental tooth `BrandLogo` + favicon, custom select chevrons and single pill status select, icon `StatCard`s, light sticky sidebar, `300ms ease-out` motion, native `<dialog>` animations)
+- [x] Commit Phase 8
 
 ## Phase 9 — Render Deployment
-- [ ] Add `render.yaml` Blueprint (Web Service + Free PostgreSQL database) and push to `develop`
+- [x] Add `render.yaml` Blueprint (Web Service + Free PostgreSQL database) and push to `develop`
 - [ ] Deploy on Render from the `develop` branch
 - [ ] Verify live public URL loads `/dashboard`, `/doctors`, `/appointments` (including direct hard refresh)
 - [ ] Verify live `GET /api/health` returns `200 OK` with `"database": "postgresql"`

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "../ui/Button.jsx";
 import FormField from "../ui/FormField.jsx";
 import { ApiError } from "../../services/api.js";
@@ -134,6 +134,13 @@ export default function AppointmentForm({
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const alertRef = useRef(null);
+
+  useEffect(() => {
+    if (formError) {
+      alertRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }, [formError]);
 
   const doctorOptions = doctors.filter(
     (doctor) =>
@@ -217,7 +224,7 @@ export default function AppointmentForm({
   return (
     <form className="form-stack" onSubmit={handleSubmit} noValidate>
       {formError && (
-        <div className="form-alert" role="alert">
+        <div ref={alertRef} className="form-alert" role="alert">
           {formError}
         </div>
       )}
@@ -383,7 +390,7 @@ export default function AppointmentForm({
           value={values.reason}
           onChange={handleChange}
           placeholder="Routine scaling and checkup"
-          rows={3}
+          rows={2}
           disabled={isSubmitting}
         />
       </FormField>

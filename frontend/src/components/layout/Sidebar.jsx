@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+import BrandLogo from "../ui/BrandLogo.jsx";
 import { getStaffSession, signOut } from "../../services/auth.js";
 
 const NAV_ITEMS = [
@@ -116,22 +117,10 @@ export default function Sidebar({ isOpen, onClose }) {
       >
         <div className="sidebar-header">
           <div className="sidebar-brand">
-            <span className="brand-mark" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M12 6v12M6 12h12" />
-              </svg>
-            </span>
+            <BrandLogo size={36} />
             <div>
               <p className="sidebar-brand-title">BrightSmile</p>
-              <p className="sidebar-brand-subtitle">Dental clinic portal</p>
+              <p className="sidebar-brand-subtitle">Dental Clinic</p>
             </div>
           </div>
           <button

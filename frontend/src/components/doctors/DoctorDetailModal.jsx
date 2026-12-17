@@ -51,7 +51,7 @@ export default function DoctorDetailModal({ doctorId, isOpen, onClose }) {
   return (
     <Modal
       isOpen={isOpen}
-      title={doctor ? doctor.name : "Doctor details"}
+      title="Doctor details"
       onClose={onClose}
       size="lg"
     >

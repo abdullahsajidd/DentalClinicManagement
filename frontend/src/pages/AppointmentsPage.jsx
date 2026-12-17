@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import AppointmentForm from "../components/appointments/AppointmentForm.jsx";
 import PageHeader from "../components/layout/PageHeader.jsx";
-import Badge from "../components/ui/Badge.jsx";
 import Button from "../components/ui/Button.jsx";
 import Card from "../components/ui/Card.jsx";
 import ConfirmDialog from "../components/ui/ConfirmDialog.jsx";
@@ -19,7 +18,7 @@ import {
   updateAppointment,
   updateAppointmentStatus,
 } from "../services/api.js";
-import { formatDate, formatStatus } from "../utils/formatters.js";
+import { formatDate } from "../utils/formatters.js";
 
 const STATUS_OPTIONS = [
   { value: "pending", label: "Pending" },
@@ -359,7 +358,7 @@ export default function AppointmentsPage() {
               "Date & time",
               "Reason",
               "Status",
-              "Actions",
+              { label: "Actions", align: "right" },
             ]}
             rows={appointments}
             keyField="id"
@@ -390,26 +389,22 @@ export default function AppointmentsPage() {
                 </span>
               </div>,
               <span key="reason">{appointment.reason}</span>,
-              <div className="status-cell" key="status">
-                <Badge tone={appointment.status}>
-                  {formatStatus(appointment.status)}
-                </Badge>
-                <select
-                  className="status-select"
-                  aria-label={`Status for ${appointment.patient_name}`}
-                  value={appointment.status}
-                  onChange={(event) =>
-                    handleStatusChange(appointment, event.target.value)
-                  }
-                  disabled={updatingId === appointment.id}
-                >
-                  {STATUS_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </div>,
+              <select
+                key="status"
+                className={`status-select status-select--${appointment.status}`}
+                aria-label={`Status for ${appointment.patient_name}`}
+                value={appointment.status}
+                onChange={(event) =>
+                  handleStatusChange(appointment, event.target.value)
+                }
+                disabled={updatingId === appointment.id}
+              >
+                {STATUS_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>,
               <div className="table-actions" key="actions">
                 <Button
                   variant="ghost"

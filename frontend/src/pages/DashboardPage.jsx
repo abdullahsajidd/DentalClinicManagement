@@ -10,6 +10,81 @@ import Table from "../components/ui/Table.jsx";
 import { ApiError, getDashboard } from "../services/api.js";
 import { formatDate, formatStatus } from "../utils/formatters.js";
 
+function DoctorsIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3.5 20a5.5 5.5 0 0 1 11 0" />
+      <path d="M18 8v6M15 11h6" />
+    </svg>
+  );
+}
+
+function UpcomingIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="3.5" y="5" width="17" height="15" rx="2" />
+      <path d="M3.5 10h17M8 3.5V7M16 3.5V7" />
+      <path d="M12 13v2.5l2 1.2" />
+    </svg>
+  );
+}
+
+function TodayIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="3.5" y="5" width="17" height="15" rx="2" />
+      <path d="M3.5 10h17M8 3.5V7M16 3.5V7" />
+      <path d="M9 15l2 2 4-4" />
+    </svg>
+  );
+}
+
+function PendingIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </svg>
+  );
+}
+
 export default function DashboardPage() {
   const navigate = useNavigate();
   const [summary, setSummary] = useState(null);
@@ -76,22 +151,29 @@ export default function DashboardPage() {
               label="Total doctors"
               value={summary.stats.totalDoctors}
               hint={`${summary.stats.activeDoctors} active`}
-              accent
+              tone="blue"
+              icon={<DoctorsIcon />}
             />
             <StatCard
               label="Upcoming appointments"
               value={summary.stats.upcomingAppointments}
               hint="Scheduled ahead"
+              tone="sky"
+              icon={<UpcomingIcon />}
             />
             <StatCard
               label="Today's appointments"
               value={summary.stats.todaysAppointments}
               hint="Across the clinic"
+              tone="emerald"
+              icon={<TodayIcon />}
             />
             <StatCard
               label="Pending approval"
               value={summary.stats.pendingAppointments}
               hint="Needs confirmation"
+              tone="amber"
+              icon={<PendingIcon />}
             />
           </div>
 
