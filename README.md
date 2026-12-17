@@ -6,7 +6,9 @@ A full-stack Dental Clinic Management System built with **React + Vite**, **Node
 
 - **Live Deployment (Render):** https://brightsmile-dental-clinic-ly9r.onrender.com
 - **Health Check:** https://brightsmile-dental-clinic-ly9r.onrender.com/api/health
-- **Loom Walkthrough:** _Added after the walkthrough is recorded_
+- **GitHub Repository (`develop`):** https://github.com/abdullahsajidd/DentalClinicManagement/tree/develop
+- **Loom Walkthrough (Part 1 — App, CRUD & APIs):** https://www.loom.com/share/f3e9c535dbe2447481f7bacb4b817ef6
+- **Loom Walkthrough (Part 2 — Appointments, Overlap & Code):** https://www.loom.com/share/5f77f5a7675f4c54aabc9a35a1ee6361
 
 ## Planning & Technical Documentation
 
@@ -43,12 +45,10 @@ cp .env.example .env
 
 ## Local Setup & Running the App
 
-> These commands apply once Phase 1–4 scaffolding is complete.
-
 ```bash
 # 1. Clone the repository and switch to develop
-git clone <your-github-repo-url>
-cd dental-clinic-management
+git clone https://github.com/abdullahsajidd/DentalClinicManagement.git
+cd DentalClinicManagement
 git checkout develop
 
 # 2. Configure environment variables
@@ -128,8 +128,8 @@ curl -X PATCH http://localhost:5001/api/appointments/1/status \
 
 ## Production Deployment (Render)
 
-Configured via `render.yaml` (added in Phase 9):
-- **Build Command:** `npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend`
+Configured via `render.yaml`:
+- **Build Command:** `npm install --prefix backend && npm install --prefix frontend --include=dev && npm run build --prefix frontend`
 - **Start Command:** `npm start --prefix backend`
 - **Health Check Path:** `/api/health`
 - **Environment:** `NODE_ENV=production` and `DATABASE_URL` linked from the Render PostgreSQL instance.
