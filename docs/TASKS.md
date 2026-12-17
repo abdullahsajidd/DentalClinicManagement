@@ -3,12 +3,12 @@
 Work through one phase at a time on the `develop` branch. Verify each phase works cleanly and commit before moving to the next phase.
 
 ## Phase 1 — Repo Setup & Project Scaffold
-- [ ] Add root `.gitignore` (ignore `.env`, `node_modules/`, `frontend/dist/`, `.DS_Store`)
-- [ ] Create root `package.json` with convenience scripts (`dev`, `build`, `start`) so `npm run dev` runs cleanly
-- [ ] Scaffold `backend/package.json` (`express`, `pg`, `cors`, `dotenv`) and `frontend/` (React + Vite + `react-router-dom`)
-- [ ] Configure Vite dev proxy (`/api` → `http://localhost:5000`) in `frontend/vite.config.js`
-- [ ] Create public GitHub repository and push `develop` branch
-- [ ] Commit Phase 1
+- [x] Add root `.gitignore` (ignore `.env`, `node_modules/`, `frontend/dist/`, `.DS_Store`)
+- [x] Create root `package.json` with convenience scripts (`dev`, `build`, `start`) so `npm run dev` runs cleanly
+- [x] Scaffold `backend/package.json` (`express`, `pg`, `cors`, `dotenv`) and `frontend/` (React + Vite + `react-router-dom`)
+- [x] Configure Vite dev proxy (`/api` → `http://localhost:5000`) in `frontend/vite.config.js`
+- [x] Create public GitHub repository and push `develop` branch
+- [x] Commit Phase 1
 
 ## Phase 2 — Database Schema & Seed Data
 - [ ] Implement `backend/src/config/env.js` and `backend/src/db/pool.js`
